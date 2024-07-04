@@ -1,0 +1,24 @@
+<script>
+document.getElementById('reservationForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    var formData = new FormData(event.target);
+    var object = {};
+    formData.forEach((value, key) => {object[key] = value});
+    var json = JSON.stringify(object);
+
+    fetch(https://script.google.com/macros/s/AKfycbx5_8bXt8zaocgIm1dfyHjtaUea1XsO6TFAN244apzXhzOEAX7j3qY2jvgDkto27rE/exec, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: json,
+    }).then(response => {
+        return response.text();
+    }).then(data => {
+        alert('Réservation enregistrée.');
+        console.log(data);
+    }).catch((error) => {
+        console.error('Error:', error);
+    });
+});
+</script>

@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Fermer le fichier
         fclose($file);
         // Rediriger vers une page de remerciement
-        header("Location: thank_you.html");
+        header("Location: merci.html");
         exit();
     } else {
         echo "Impossible d'ouvrir le fichier.";
